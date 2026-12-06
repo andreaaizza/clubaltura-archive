@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Club Altura</title>
+<script>
+(function () {
+  var path = location.pathname, m = path.match(/^(\/(?:alessandrominisini\/)?)(index2?\.php)$/i);
+  var home = /^\/alessandrominisini\//i.test(path) ? '/alessandrominisini/' : '/';
+  if (!m) { location.replace(home); return; }
+  function key(short) {
+    var kv = [];
+    new URLSearchParams(location.search).forEach(function (v, k) {
+      k = k.toLowerCase();
+      if (k === 'itemid') return;
+      if (short && ['option', 'task', 'id'].indexOf(k) < 0) return;
+      kv.push(k + '=' + v);
+    });
+    return m[1] + m[2] + '?' + kv.sort().join('&');
+  }
+  fetch('/oldlinks.json').then(function (r) { return r.json(); }).then(function (map) {
+    location.replace(map[key(false)] || map[key(true)] || home);
+  }).catch(function () { location.replace(home); });
+})();
+</script></head><body><p><a href="/">Club Altura</a></p></body></html>
